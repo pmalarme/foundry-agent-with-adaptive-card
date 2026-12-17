@@ -42,7 +42,9 @@ Tests stub the model and do not call Azure.
 
 [CodeQL](.github/workflows/codeql.yml) scans Python and the workflows on pushes, pull requests and
 weekly. [Dependabot](.github/dependabot.yml) proposes weekly updates for runtime, development and
-deployment dependencies, plus the workflow actions pinned to full commit SHAs.
+deployment dependencies, plus the workflow actions pinned to full commit SHAs. The root `dev-tools`
+group lists the dependencies in `requirements-dev.txt` explicitly; update that list when they change
+so runtime dependencies are not grouped with them.
 
 ## API documentation (PyDoc)
 
