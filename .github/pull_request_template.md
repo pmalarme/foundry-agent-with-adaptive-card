@@ -1,6 +1,17 @@
-## What changed and why
+## Summary
 
-<!-- Describe the change and its impact. Link an issue with Fixes #123 only if this PR resolves it. -->
+<!-- Describe what changed and why, and its impact. -->
+
+## Related issue
+
+<!-- Link an issue with Fixes #123 only if this PR resolves it. -->
+
+## Change type
+
+- [ ] Feature
+- [ ] Bug fix
+- [ ] Documentation
+- [ ] Maintenance
 
 ## Verification
 
@@ -16,7 +27,7 @@
 
 ## Review notes
 
-<!-- Note changes to dependencies, permissions, data handling or deployment, if applicable. -->
+<!-- Note breaking changes or changes to dependencies, permissions, data handling or deployment, if applicable. -->
 
 - [ ] I updated relevant tests and documentation, or explained why no update was needed.
 - [ ] The diff contains no secrets, private logs, or real resource identifiers.

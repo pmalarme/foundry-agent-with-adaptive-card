@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest an improvement to the sample
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem or use case this would address. Do not include secrets,
+        resource identifiers, private logs or personal data. For vulnerabilities, follow
+        the repository's `SECURITY.md` instead of opening a public issue.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what is missing or difficult today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_solution
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior or outcome you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What other approaches have you considered, if any?
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria
+      description: What would make this improvement complete?
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add relevant examples or context, with sensitive details removed.

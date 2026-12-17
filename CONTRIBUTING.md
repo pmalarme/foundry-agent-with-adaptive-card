@@ -25,6 +25,8 @@ reports, documentation fixes, tests and code.
 - **Report a bug:** use the [bug report template](.github/ISSUE_TEMPLATE/bug_report.yml) with the
   steps to reproduce, the expected and actual behavior, the host (Agents Playground, Teams,
   Microsoft 365 Copilot Chat) and package versions. Remove any identifiers from logs first.
+- **Suggest a feature:** use the [feature request template](.github/ISSUE_TEMPLATE/feature_request.yml)
+  to describe the problem or use case and the behavior you would like to see.
 - **Fix something:** comment on the issue first for anything larger than a small fix, so we can agree
   on the approach before you invest time.
 
