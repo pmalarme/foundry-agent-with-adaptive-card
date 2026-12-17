@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Security by default: read-only token unless a job needs more.
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint, format and security
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install check tools
+        id: install
+        run: python -m pip install -r requirements-dev.txt
+      - name: Ruff lint (includes PyDoc docstring checks)
+        run: python -m ruff check --output-format=github .
+      - name: Ruff format check
+        run: python -m ruff format --check .
+      # Report both security scans even when lint or formatting fails.
+      - name: Ruff security rules
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: python -m ruff check --select S --output-format=github .
+      - name: Bandit security scan
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: python -m bandit -c pyproject.toml -r src scripts
+
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.12 for local development, 3.13 matches the Foundry hosted runtime.
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: |
+            src/requirements.txt
+            requirements-dev.txt
+      - name: Install dependencies
+        run: python -m pip install -r src/requirements.txt -r requirements-dev.txt
+      - name: Run tests
+        run: python -m pytest -q
+
+  docs:
+    name: Build PyDoc
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: src/requirements.txt
+      - name: Install dependencies
+        run: python -m pip install -r src/requirements.txt
+      - name: Generate HTML API documentation
+        run: |
+          mkdir -p docs/api
+          cd docs/api
+          PYTHONPATH="$GITHUB_WORKSPACE/src" python -m pydoc -w agent cards handlers models telemetry main
+          test "$(ls *.html | wc -l)" -eq 6
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pydoc-html
+          path: docs/api/
+          retention-days: 14

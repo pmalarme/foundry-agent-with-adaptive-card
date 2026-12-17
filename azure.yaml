@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+# Use scripts/deploy.py, not azd deploy: the Activity extension can provision an Azure Bot.
+# Follows aka.ms/workshop-foundry (.workshop/solutions/01-basic/azure.yaml) and the Activity echo sample.
+#
+# Publishing is separate. See docs/deploy-and-publish.md for portal vs. private-network REST publishing.
+
+requiredVersions:
+  azd: ">=1.37.0"
+  extensions:
+    azure.ai.agents: ">=1.0.0-beta.20"
+    azure.ai.projects: ">=1.0.0-beta.14"
+name: pirate-joke-agent
+services:
+  # Existing Foundry project and model: connect with `azd ai project add`; no deployments are created here.
+  ai-project:
+    host: azure.ai.project
+  pirate-joke-agent:
+    host: azure.ai.agent
+    project: src
+    language: python
+    codeConfiguration:
+      runtime: python_3_13
+      entryPoint: main.py
+      dependencyResolution: remote_build
+    uses:
+      - ai-project
+    kind: hosted
+    name: pirate-joke-agent
+    displayName: Cap'n Jokebeard (Python, MAF, Activity)
+    description: A pirate that tells jokes in Teams with Adaptive Cards and collects 1-5 star ratings.
+    protocols:
+      - protocol: activity
+        version: 2.0.0
+    # FOUNDRY_* and APPLICATIONINSIGHTS_CONNECTION_STRING are injected by the platform; don't set them here.
+    env:
+      PYTHONNOUSERSITE: "1"
+      AZURE_AI_PROJECT_ENDPOINT: ${FOUNDRY_PROJECT_ENDPOINT}
+      AZURE_AI_MODEL_DEPLOYMENT_NAME: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+      AGENT_TIMEOUT_SECONDS: "60"
+      LOG_PAYLOAD: "false"
+    container:
+      resources:
+        cpu: "0.5"
+        memory: 1Gi
+infra:
+  provider: microsoft.foundry

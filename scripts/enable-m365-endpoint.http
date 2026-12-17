@@ -1,0 +1,34 @@
+### Allow Teams / Microsoft 365 to reach the agent in a private-network project.
+### Source: https://learn.microsoft.com/azure/foundry/agents/how-to/publish-copilot-virtual-network (Step 2)
+###
+### Portal publishing is unsupported when public network access is disabled. Use REST Step 3 after this PATCH.
+### Run this only after source deployment, before publishing, from a machine that can reach the project's
+### private endpoint (VNet VM, VPN or ExpressRoute).
+### Token: az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv
+
+@endpoint = https://<resource-name>.services.ai.azure.com/api/projects/<project-name>
+@agent_name = <hosted-agent-name>
+@token = <paste-token>
+
+### Makes only the Activity route public, source-IP-filtered to Microsoft 365 / Bot Service ranges.
+### This REPLACES protocol_configuration and authorization_schemes.
+### BotServiceTenant matches the portal's "People in your organization" scope; use BotServiceRbac for "Just you".
+### Publishing keeps an existing Bot Service scheme. Match publishScope: Tenant or Shared, respectively.
+### AzureRbac keeps direct calls with Azure credentials working; remove it if you don't need them.
+PATCH {{endpoint}}/agents/{{agent_name}}?api-version=v1
+Authorization: Bearer {{token}}
+Content-Type: application/merge-patch+json
+
+{
+  "agent_endpoint": {
+    "protocol_configuration": {
+      "activity": {
+        "enable_m365_public_endpoint": true
+      }
+    },
+    "authorization_schemes": [
+      { "type": "AzureRbac" },
+      { "type": "BotServiceTenant" }
+    ]
+  }
+}

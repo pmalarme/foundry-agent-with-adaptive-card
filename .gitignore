@@ -1,0 +1,12 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+.azure/
+node_modules/
+docs/api/
+/docs/diagrams/**
+!/docs/diagrams/**/
+!/docs/diagrams/*.md
+!/docs/diagrams/**/*.png
+/docs/diagrams/*-backup-*/

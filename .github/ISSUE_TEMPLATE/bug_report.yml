@@ -1,0 +1,44 @@
+name: Bug report
+description: Report a reproducible problem with the sample
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For vulnerabilities, follow the repository's `SECURITY.md` instead of opening a
+        public issue. Remove secrets, resource identifiers and personal data from logs and screenshots.
+  - type: dropdown
+    id: host
+    attributes:
+      label: Where did this happen?
+      options:
+        - Microsoft 365 Agents Playground
+        - Microsoft Teams
+        - Microsoft 365 Copilot Chat
+        - Deployment or CI
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Include the sample version or commit and relevant Python or SDK versions.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: What should have happened, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted logs or other context

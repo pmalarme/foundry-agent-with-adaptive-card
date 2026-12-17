@@ -1,0 +1,40 @@
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "scripts", "tests"]
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # pycodestyle
+    "F",       # pyflakes
+    "I",       # import order
+    "N",       # naming
+    "D",       # pydocstyle (PyDoc)
+    "UP",      # modern Python syntax
+    "B",       # likely bugs
+    "S",       # security: Ruff's flake8-bandit rules
+    "SIM",     # simplifications
+    "RUF",     # ruff-specific checks
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "S101"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["agent", "cards", "handlers", "models", "telemetry", "main"]
+
+# Bandit security scan: python -m bandit -c pyproject.toml -r src scripts
+# Ruff's "S" rules above reimplement many Bandit checks; the standalone scan adds Bandit's engine.
+# Tool versions are pinned in requirements-dev.txt so pip and Dependabot can manage them.
+[tool.bandit]
+exclude_dirs = ["tests", ".venv", "docs"]

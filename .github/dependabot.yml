@@ -1,0 +1,36 @@
+version: 2
+updates:
+  # Runtime dependencies installed by Foundry (remote_build).
+  - package-ecosystem: pip
+    directory: /src
+    schedule:
+      interval: weekly
+    groups:
+      microsoft-agents:
+        patterns: ["microsoft-agents-*", "azure-ai-agentserver-*", "agent-framework-*"]
+      opentelemetry:
+        patterns: ["opentelemetry-*"]
+
+  # Development and quality-check tools.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dev-tools:
+        patterns: ["*"]
+
+  # Source deployment tools; not installed by the hosted runtime.
+  - package-ecosystem: pip
+    directory: /scripts
+    schedule:
+      interval: weekly
+
+  # Workflow actions, pinned to commit SHAs.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
