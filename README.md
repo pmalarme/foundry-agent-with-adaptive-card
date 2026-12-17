@@ -1,4 +1,4 @@
-# Cap'n Jokebeard: a pirate joke agent for Microsoft Teams (Foundry hosted agent, Python)
+# Cap'n Jokebeard: a pirate joke agent for Microsoft Teams and Microsoft 365 Copilot Chat (Foundry hosted agent, Python)
 
 > [!WARNING]
 > **Sample only.** This project demonstrates Adaptive Cards with a Foundry hosted agent. It is not
