@@ -18,7 +18,7 @@ updates:
       interval: weekly
     groups:
       dev-tools:
-        patterns: ["*"]
+        patterns: ["bandit", "pytest", "pytest-asyncio", "ruff"]
 
   # Source deployment tools; not installed by the hosted runtime.
   - package-ecosystem: pip
